@@ -11,7 +11,6 @@ export const newsKeys = {
   sources: ['sources'] as const,
 }
 
-// 15 min staleTime: news moves fast, but the free plan only allows 100 requests/day
 export function useArticles(filters: ArticleFilters) {
   return useQuery({
     queryKey: newsKeys.list(filters),
@@ -21,13 +20,10 @@ export function useArticles(filters: ArticleFilters) {
   })
 }
 
-/** Every article currently held in the list caches (restored from localStorage after reload) */
 export function cachedArticles(queryClient: QueryClient): NewsItem[] {
   return queryClient.getQueriesData<ArticlesPage>({ queryKey: newsKeys.lists }).flatMap(([, page]) => page?.articles ?? [])
 }
 
-// NewsAPI has no "get article by id" endpoint, so a detail query is resolved from the list caches.
-// Once resolved it lives in the (persisted) Query cache under its own key, so saved articles survive reloads.
 function detailOptions(queryClient: QueryClient, id: string) {
   const find = () => cachedArticles(queryClient).find((a) => a.id === id)
   return {
@@ -38,7 +34,7 @@ function detailOptions(queryClient: QueryClient, id: string) {
       return hit
     },
     initialData: find,
-    staleTime: Infinity, // a published article does not change
+    staleTime: Infinity,
     retry: false,
   }
 }
@@ -48,7 +44,6 @@ export function useArticle(id: string) {
   return useQuery(detailOptions(queryClient, id))
 }
 
-// Collection page: one query per saved ID → shares cache with the Detail page
 export function useArticlesByIds(ids: string[]) {
   const queryClient = useQueryClient()
   return useQueries({ queries: ids.map((id) => detailOptions(queryClient, id)) })

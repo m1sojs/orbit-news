@@ -6,7 +6,6 @@ interface NewsImageProps {
   className?: string
 }
 
-// Some news sites block hotlinking → show a placeholder instead of a broken image
 export function NewsImage({ src, alt, className }: NewsImageProps) {
   const [failed, setFailed] = useState(false)
   if (!src || failed) {

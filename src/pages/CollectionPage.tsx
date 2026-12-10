@@ -4,7 +4,6 @@ import { EmptyState, ErrorState } from '../components/Feedback'
 import { useArticlesByIds } from '../hooks/useNews'
 import { useAppStore } from '../store/useAppStore'
 
-// Zustand holds only the saved IDs; each article is read from (or fetched into) the Query cache
 export default function CollectionPage() {
   const ids = useAppStore((s) => s.bookmarkIds)
   const removeBookmark = useAppStore((s) => s.removeBookmark)

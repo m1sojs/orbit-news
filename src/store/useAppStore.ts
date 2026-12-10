@@ -1,7 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-// Client State only: article IDs + UI preferences. Article data itself lives in the TanStack Query cache.
 export type Theme = 'light' | 'dark'
 
 interface AppState {
@@ -30,8 +29,8 @@ export const useAppStore = create<AppState & AppActions>()(
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
     }),
     {
-      name: 'orbit-news-store', // saved to localStorage
-      version: 1, // v0 held numeric IDs from the previous API → start fresh
+      name: 'orbit-news-store',
+      version: 1,
       migrate: () => ({ bookmarkIds: [], theme: 'light' as Theme }),
     },
   ),

@@ -5,7 +5,7 @@ import type { NewsItem } from '../types/news'
 
 interface BookmarkButtonProps {
   article: NewsItem
-  compact?: boolean // icon-only, for article cards
+  compact?: boolean
 }
 
 export function BookmarkButton({ article, compact = false }: BookmarkButtonProps) {
@@ -15,7 +15,6 @@ export function BookmarkButton({ article, compact = false }: BookmarkButtonProps
   const label = saved ? 'ยกเลิกบันทึก' : 'บันทึกข่าว'
 
   function onClick() {
-    // Zustand keeps only the ID; the article itself goes to the (persisted) Query cache under its detail key
     if (!saved) queryClient.setQueryData(newsKeys.detail(article.id), article)
     toggleBookmark(article.id)
   }

@@ -9,7 +9,6 @@ import { categoryLabel, toCategory } from '../data/categories'
 import type { NewsItem } from '../types/news'
 import { todayLabel } from '../utils/format'
 
-// Filters live in the URL (?category=&q=&source=&page=) so they survive refresh and can be shared
 export default function ArticlesPage() {
   const [params, setParams] = useSearchParams()
   const page = Math.max(1, Number(params.get('page')) || 1)

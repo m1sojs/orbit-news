@@ -11,7 +11,6 @@ export function todayLabel() {
   return full.format(new Date())
 }
 
-// "3 ชั่วโมงที่ผ่านมา" for recent news, plain date after a week
 export function timeAgo(iso: string, now = Date.now()) {
   const minutes = Math.round((new Date(iso).getTime() - now) / 60_000)
   if (minutes > -60) return relative.format(Math.min(minutes, -1), 'minute')

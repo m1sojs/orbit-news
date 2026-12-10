@@ -1,10 +1,8 @@
 import type { ApiError, ArticleFilters, ArticlesPage, ArticlesResponse, NewsItem, SourcesResponse } from '../types/news'
 
-// Same-origin proxy (vite.config.ts in dev, api/news.ts on Vercel) adds the API key server-side
 export const API_BASE = '/api/news'
 export const NEWSAPI_DOCS = 'https://newsapi.org/docs'
 export const PAGE_SIZE = 24
-// shortcut: NewsAPI Developer plan returns at most 100 results per query; drop this cap on a paid plan
 export const MAX_RESULTS = 100
 
 const ERROR_TEXT: Record<string, string> = {
@@ -31,7 +29,6 @@ async function getJson<T>(endpoint: string, params: Record<string, string | numb
   return body as T
 }
 
-/** Stable short ID from the article URL (FNV-1a 32-bit, base36) */
 export function articleId(url: string) {
   let hash = 0x811c9dc5
   for (let i = 0; i < url.length; i++) {
@@ -43,7 +40,6 @@ export function articleId(url: string) {
 
 export async function fetchArticles({ page, search, category, source }: ArticleFilters, signal?: AbortSignal): Promise<ArticlesPage> {
   const paging = { pageSize: PAGE_SIZE, page }
-  // NewsAPI rules: search uses /everything; `sources` cannot be combined with `country`/`category`
   const data = search
     ? await getJson<ArticlesResponse>('everything', { q: search, sources: source, language: 'en', sortBy: 'publishedAt', ...paging }, signal)
     : source
@@ -51,8 +47,7 @@ export async function fetchArticles({ page, search, category, source }: ArticleF
       : await getJson<ArticlesResponse>('top-headlines', { country: 'us', category, ...paging }, signal)
 
   const articles: NewsItem[] = data.articles
-    .filter((a) => a.title && a.title !== '[Removed]') // NewsAPI placeholder for deleted articles
-    // shortcut: drops a trailing " - Publisher" (NewsAPI appends it); a real title ending in a short " - phrase" would lose it too
+    .filter((a) => a.title && a.title !== '[Removed]')
     .map((a) => ({ ...a, title: a.title.replace(/\s+-\s+[^-]{2,40}$/, ''), id: articleId(a.url) }))
   return { totalResults: data.totalResults, articles }
 }

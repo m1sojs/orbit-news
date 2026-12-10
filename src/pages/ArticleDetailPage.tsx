@@ -8,7 +8,6 @@ import { SectionHeading } from '../components/SectionHeading'
 import { cachedArticles, useArticle } from '../hooks/useNews'
 import { formatDate, timeAgo } from '../utils/format'
 
-// NewsAPI truncates `content` and appends "… [+1234 chars]"
 function cleanContent(content: string | null) {
   return content?.replace(/\s*\[\+\d+ chars\]$/, '') ?? ''
 }
@@ -32,7 +31,6 @@ export default function ArticleDetailPage() {
   if (!article) return null
 
   const content = cleanContent(article.content)
-  // "Related" comes from articles already cached → costs no extra API request (free plan: 100/day)
   const others = cachedArticles(queryClient).filter((a, i, all) => a.id !== article.id && all.findIndex((b) => b.id === a.id) === i)
   const related = [...others.filter((a) => a.source.name === article.source.name), ...others.filter((a) => a.source.name !== article.source.name)].slice(0, 4)
 

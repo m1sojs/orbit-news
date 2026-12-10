@@ -1,5 +1,3 @@
-// Types for NewsAPI v2 — https://newsapi.org/docs
-
 export type Category = 'general' | 'business' | 'entertainment' | 'health' | 'science' | 'sports' | 'technology'
 
 export interface ArticleSource {

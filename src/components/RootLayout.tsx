@@ -29,7 +29,6 @@ export function RootLayout() {
   const count = useAppStore((s) => s.bookmarkIds.length)
   const { pathname } = useLocation()
   const [params] = useSearchParams()
-  // a category tab is active only on the plain category feed (not while searching / filtering by source)
   const activeCategory = pathname === '/' && !params.get('q') && !params.get('source') ? (params.get('category') ?? 'general') : null
 
   useEffect(() => {
